@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css?v=painel-1">
   <link rel="stylesheet" href="painel.css">
   <script defer src="game-data.js"></script>
-  <script defer src="painel.js"></script>
+  <script defer src="painel.js?v=acesso-2"></script>
 </head>
 <body>
   <main class="dashboard">
@@ -26,7 +26,7 @@
         <button class="primary" type="submit">Receber link de acesso</button>
       </form>
       <form id="link-form" hidden>
-        <p>Copie o endereço do botão que chegou no e-mail e cole abaixo. O link só pode ser usado uma vez.</p>
+        <p>O botão no e-mail abre o painel quando o redirecionamento está configurado. Se ele ainda apontar para localhost, copie o endereço do botão sem abri-lo e cole abaixo. O link só pode ser usado uma vez.</p>
         <label for="panel-link">Link recebido por e-mail</label>
         <input id="panel-link" type="url" autocomplete="off" spellcheck="false" required>
         <button class="primary" type="submit">Abrir painel</button>

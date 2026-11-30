@@ -2,6 +2,7 @@
 
 const panel = selector => document.querySelector(selector);
 const panelSessionKey = 'nenem-panel-session';
+const panelLoginUrl = 'https://flanhenrique.github.io/flanhenrique-para-voce-nenem/painel.html';
 const panelStatus = panel('#panel-status');
 const eventNames = {
   visit_started: 'Entrou no jogo',
@@ -84,10 +85,11 @@ panel('#email-form').addEventListener('submit', async event => {
   button.disabled = true;
   status('Solicitando o link…');
   try {
-    await auth('otp', { email: panel('#panel-email').value.trim(), create_user: true });
+    const redirect = new URLSearchParams({ redirect_to: panelLoginUrl });
+    await auth('otp?' + redirect, { email: panel('#panel-email').value.trim(), create_user: true });
     panel('#link-form').hidden = false;
     panel('#panel-link').focus();
-    status('Confira sua caixa de entrada.');
+    status('Confira sua caixa de entrada. Use apenas o link mais recente.');
   } catch {
     status('Não foi possível enviar o link. Confirme o e-mail e tente novamente.');
   } finally { button.disabled = false; }
@@ -262,6 +264,9 @@ session = readSession();
 const callback = new URLSearchParams(location.hash.slice(1));
 if (callback.has('access_token')) {
   try { acceptTokens(Object.fromEntries(callback)); } catch { showLogin('O link expirou.'); }
+  history.replaceState(null, '', location.pathname + location.search);
+} else if (callback.has('error')) {
+  status('O link venceu ou já foi usado. Solicite outro link de acesso.');
   history.replaceState(null, '', location.pathname + location.search);
 }
 if (session) void loadActivity();
