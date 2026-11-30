@@ -267,6 +267,7 @@ function show(next) {
 }
 
 function start() {
+  gameActivity.track('garden_started');
   chapterRun = null;
   $('#leave-chapter').hidden = true;
   completedChapters.clear();
@@ -304,6 +305,7 @@ function collect(h) {
   const photo = $('#memory-photo');
   photo.alt = h.alt;
   photo.src = 'fotos/' + h.photo + '.jpg';
+  gameActivity.track('heart_collected', photo.getAttribute('src'));
   burst(h.x, h.y - 12, 13);
   chime([76, 81, 88]);
   show('note');
@@ -354,6 +356,7 @@ function frame(timestamp) {
     partner.y = 127 + 4 * eased;
     if (meeting >= (reduced ? 0.5 : 1.9)) {
       show('ending');
+      gameActivity.track('letter_opened');
       window.scrollTo(0, 0);
       $('#letter-title').focus({ preventScroll: true });
     }
@@ -450,6 +453,7 @@ function resetMemoryGallery() {
 
 function showGalleryItem() {
   const memory = currentGallery[galleryIndex];
+  gameActivity.track('memory_opened', memory.src);
   const photo = $('#map-photo');
   stopMemoryVideo();
   photo.hidden = Boolean(memory.video);
@@ -524,9 +528,12 @@ function openChapterMenu() {
   heading.scrollIntoView({ block: 'start' });
 }
 
-$('#open-memories').addEventListener('click', openChapterMenu);
+$('#open-memories').addEventListener('click', () => {
+  gameActivity.track('map_opened');
+  openChapterMenu();
+});
 
-$('#start').addEventListener('click', start);
+$('#start').addEventListener('click', () => gameActivity.enter(start));
 $('#replay').addEventListener('click', start);
 $('#continue').addEventListener('click', () => {
   if (chapterRun && chapterRun.index === chapters[chapterRun.id].stops.length) {
@@ -594,6 +601,7 @@ function updateChapterProgress() {
 }
 
 function beginChapter(id) {
+  gameActivity.track('phase_started', chapters[id].title);
   resetMemoryGallery();
   albumVideos.forEach(video => video.pause());
   updateAlbumSelection();
@@ -629,6 +637,7 @@ function checkChapterStop() {
   const photo = $('#memory-photo');
   photo.alt = memory.alt;
   photo.src = memory.src;
+  gameActivity.track('memory_opened', memory.src);
   $('#message').textContent = memory.message;
   if (chapterRun.index === chapter.stops.length) {
     $('#continue').textContent = chapterRun.id === 2 ? 'Escolher lembranças' : 'Voltar às fases';
@@ -646,7 +655,10 @@ function returnToChapters() {
 
 function finishChapter() {
   const id = chapterRun.id;
-  if (id !== 2) completedChapters.add(id);
+  if (id !== 2) {
+    completedChapters.add(id);
+    gameActivity.track('phase_completed', chapters[id].title);
+  }
   updateChapterMenu();
   returnToChapters();
   if (id === 2) editAlbum();
@@ -758,6 +770,7 @@ function buildAlbum() {
       media.preload = 'metadata';
       media.setAttribute('aria-label', 'Vídeo do nosso álbum');
       media.addEventListener('play', () => {
+        gameActivity.track('video_played', memory.src);
         stopMemoryVideo();
         albumVideos.forEach(video => { if (video !== media) video.pause(); });
       });
@@ -774,7 +787,9 @@ function buildAlbum() {
     }
     $('#album-pages').append(page);
   }
+  if (!completedChapters.has(2)) gameActivity.track('phase_completed', chapters[2].title);
   completedChapters.add(2);
+  gameActivity.track('album_created', [...albumChoices].map(memory => memory.src).join(', '));
   updateChapterMenu();
   $('#album').hidden = false;
   $('#album-heading').focus();
@@ -792,9 +807,17 @@ $('#save-memory').addEventListener('click', () => {
 $('#build-album').addEventListener('click', buildAlbum);
 $('#edit-album').addEventListener('click', editAlbum);
 
+memoryVideo.addEventListener('play', () => {
+  const src = memoryVideo.getAttribute('src');
+  if (src) gameActivity.track('video_played', src);
+});
+
 if (window.location.hash === '#fases') {
-  show('ending');
-  openChapterMenu();
+  gameActivity.enter(() => {
+    show('ending');
+    gameActivity.track('map_opened');
+    openChapterMenu();
+  });
 }
 
 requestAnimationFrame(frame);

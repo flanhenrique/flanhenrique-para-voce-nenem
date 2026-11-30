@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Painel privado · Para Você, Neném</title>
+  <link rel="icon" type="image/png" href="coracao.png">
+  <link rel="stylesheet" href="style.css?v=painel-1">
+  <link rel="stylesheet" href="painel.css">
+  <script defer src="game-data.js"></script>
+  <script defer src="painel.js"></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-heading">
+      <div><p class="dashboard-brand">Para Você, Neném ♡</p><h1>Atividade do jogo</h1></div>
+      <button class="secondary" id="logout" hidden>Sair</button>
+    </header>
+    <p id="panel-status" role="status" aria-live="polite"></p>
+    <section id="panel-login" aria-labelledby="login-title">
+      <h2 id="login-title">Acesso privado</h2>
+      <form id="email-form">
+        <label for="panel-email">E-mail autorizado</label>
+        <input id="panel-email" type="email" autocomplete="email" required>
+        <button class="primary" type="submit">Receber link de acesso</button>
+      </form>
+      <form id="link-form" hidden>
+        <p>Copie o endereço do botão que chegou no e-mail e cole abaixo. O link só pode ser usado uma vez.</p>
+        <label for="panel-link">Link recebido por e-mail</label>
+        <input id="panel-link" type="url" autocomplete="off" spellcheck="false" required>
+        <button class="primary" type="submit">Abrir painel</button>
+      </form>
+    </section>
+    <section id="panel-data" aria-labelledby="activity-heading" hidden>
+      <div class="panel-filters">
+        <h2 id="activity-heading">Visitas registradas</h2>
+        <label for="period">Período
+          <select id="period"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="0">Todo o período</option></select>
+        </label>
+        <label for="visitor-filter">Buscar apelido <input id="visitor-filter" type="search" placeholder="Todos os apelidos"></label>
+        <button class="secondary" id="reload-panel">Atualizar</button>
+      </div>
+      <div class="panel-summary" aria-label="Resumo do período">
+        <p><strong id="visitor-count">0</strong> Jogadores</p>
+        <p><strong id="visit-count">0</strong> Visitas</p>
+        <p><strong id="return-count">0</strong> Voltaram</p>
+        <p><strong id="time-total">0s</strong> Tempo total</p>
+      </div>
+      <p class="panel-method">Horário de Manaus. Apelidos são informados pelos jogadores. Retornos são reconhecidos no mesmo navegador. Tempo é o período com o jogo visível.</p>
+      <div id="visitor-results"></div>
+    </section>
+  </main>
+</body>
+</html>

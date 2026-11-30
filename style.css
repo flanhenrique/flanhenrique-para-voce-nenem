@@ -224,3 +224,24 @@ html.playing #app { height: 100vh; height: 100dvh; min-height: 0; }
 #album-pages img, #album-pages video { display: block; max-height: 55vh; width: 100%; object-fit: contain; background: #101d32; }
 #fases { margin: 12px 0 0; color: #f6e1ad; scroll-margin-top: 16px; }
 #fases:focus-visible { outline-offset: 4px; }
+
+#activity-consent {
+  width: min(calc(100% - 32px), 26rem);
+  padding: 24px;
+  color: var(--cream);
+  background: #152c40;
+  border: 2px solid #a18c64;
+}
+#activity-consent::backdrop { background: #101d32d9; }
+#activity-form { display: grid; gap: 12px; }
+#activity-form h2, #activity-form p { margin: 0; }
+#activity-form p { line-height: 1.5; }
+#player-nickname {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  background: #101d32;
+  color: var(--cream);
+  border: 1px solid #678e9b;
+}

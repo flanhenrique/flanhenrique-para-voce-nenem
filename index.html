@@ -16,9 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dois personagens em pixel art sob um céu azul-noite, com um coração entre eles.">
 <link rel="icon" type="image/png" href="coracao.png">
-<link rel="stylesheet" href="style.css?v=manaus-fases-2">
+<link rel="stylesheet" href="style.css?v=painel-1">
+<script defer src="game-data.js"></script>
+<script defer src="activity.js"></script>
 <script defer src="memorias.js"></script>
-<script defer src="game.js?v=manaus-fases-3"></script>
+<script defer src="game.js?v=painel-1"></script>
 </head>
 <body>
 <main id="app" data-state="intro">
@@ -114,6 +116,16 @@
       </section>
     </section>
   </section>
+  <dialog id="activity-consent" aria-labelledby="activity-title">
+    <form id="activity-form">
+      <h2 id="activity-title">Como posso te chamar?</h2>
+      <p>Se você compartilhar um apelido, Henrique pode ver suas visitas, o tempo com o jogo aberto, as fases jogadas e as lembranças que você abrir.</p>
+      <label for="player-nickname">Apelido</label>
+      <input id="player-nickname" name="nickname" maxlength="32" required autocomplete="nickname" autofocus>
+      <button class="primary" type="submit">Compartilhar e jogar</button>
+      <button class="secondary" id="skip-activity" type="button">Jogar sem compartilhar</button>
+    </form>
+  </dialog>
 </main>
 </body>
 </html>
